@@ -10,7 +10,9 @@ npm run dev        # http://localhost:5187
 npm run generate   # статичні файли в .output/public
 ```
 
-Для роботи з підтеки: `NUXT_APP_BASE_URL=/chest/ npm run generate`. У Git Bash додавай ще `MSYS_NO_PATHCONV=1`, бо інакше `/chest/` перетвориться на шлях Windows.
+Для роботи з підтеки: `NUXT_APP_BASE_URL=/gnome-treasury/ npm run generate`. У Git Bash додавай ще `MSYS_NO_PATHCONV=1`, бо інакше `/gnome-treasury/` перетвориться на шлях Windows.
+
+Наживо: https://mokusm.github.io/gnome-treasury/. Кожен пуш у `main` збирає й викладає сторінку через GitHub Actions (`.github/workflows/pages.yml`).
 
 Параметри адреси:
 
