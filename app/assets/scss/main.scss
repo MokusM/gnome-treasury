@@ -1,0 +1,28 @@
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	height: 100%;
+	overflow: hidden;
+	background: #07090a;
+	color: $light;
+	font-family: $font-text;
+	-webkit-font-smoothing: antialiased;
+	-webkit-tap-highlight-color: transparent;
+	user-select: none;
+	touch-action: manipulation;
+}
+
+#__nuxt {
+	height: 100%;
+}
+
+button {
+	font: inherit;
+	-webkit-tap-highlight-color: transparent;
+}

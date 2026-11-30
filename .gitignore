@@ -1,0 +1,7 @@
+original/
+node_modules/
+.nuxt/
+.output/
+dist/
+.claude/
+frames/

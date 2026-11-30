@@ -1,0 +1,48 @@
+$font-title: 'Alegreya SC', Georgia, serif;
+$font-text: 'Alegreya Sans', 'Segoe UI', sans-serif;
+
+$gold: #f2c75c;
+$gold-deep: #b9822c;
+$parchment-ink: #3b2716;
+$light: #efe6d2;
+$muted: #a99f8c;
+$cold: #9fc2d8;
+
+@mixin plate {
+	border: 44px solid transparent;
+	border-image: url('~/assets/img/panel.webp') 118 fill / 44px stretch;
+}
+
+@mixin brass-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 230px;
+	height: 64px;
+	padding: 0 36px 4px;
+	border: 0;
+	background: url('~/assets/img/button.webp') center / 100% 100% no-repeat;
+	color: #3a230e;
+	font-family: $font-title;
+	font-size: 25px;
+	font-weight: 700;
+	text-shadow: 0 1px 0 rgba(255, 236, 180, 0.6);
+	cursor: pointer;
+	transition:
+		transform 0.2s,
+		filter 0.2s;
+
+	&:hover:not(:disabled) {
+		filter: brightness(1.12);
+		transform: translateY(-2px);
+	}
+
+	&:active:not(:disabled) {
+		transform: translateY(1px) scale(0.98);
+	}
+
+	&:disabled {
+		filter: grayscale(0.8) brightness(0.6);
+		cursor: default;
+	}
+}
