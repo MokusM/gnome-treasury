@@ -30,7 +30,7 @@
 		<GamePreloader v-if="!ready" :progress="progress" />
 
 		<div v-if="portrait" class="game__rotate">
-			<p>Поверніть телефон горизонтально — скарбниця не вміщується стоячи.</p>
+			<p>{{ TEXTS.rotate }}</p>
 		</div>
 	</main>
 </template>
@@ -38,6 +38,7 @@
 <script setup>
 import { useDevicePixelRatio, usePreferredReducedMotion } from '@vueuse/core';
 import { PHRASES } from '~/constants/phrases';
+import { TEXTS } from '~/constants/texts';
 import { createScene } from '~/scene/createScene';
 
 const art = useArt();
@@ -67,9 +68,9 @@ let resultTimer = null;
 let idleTimer = null;
 
 const hint = computed(() => {
-	if (game.save.value.keys > 0) return 'Один ключ відкриває один сундук. Оберіть будь-який.';
-	if (game.dailyReady.value) return 'Ключі скінчилися — заберіть щоденну порцію на панелі.';
-	return `Нові ключі через ${game.nextDaily.value}`;
+	if (game.save.value.keys > 0) return TEXTS.hint.keys;
+	if (game.dailyReady.value) return TEXTS.hint.daily;
+	return TEXTS.hint.wait(game.nextDaily.value);
 });
 
 function stageResolution() {

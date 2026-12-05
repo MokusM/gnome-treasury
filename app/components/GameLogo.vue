@@ -1,9 +1,13 @@
 <template>
 	<h1 class="logo">
-		<span class="logo__small">Скарбниця</span>
-		<span class="logo__big" data-text="гнома">гнома</span>
+		<span class="logo__small">{{ TEXTS.logo.small }}</span>
+		<span class="logo__big" :data-text="TEXTS.logo.big">{{ TEXTS.logo.big }}</span>
 	</h1>
 </template>
+
+<script setup>
+import { TEXTS } from '~/constants/texts';
+</script>
 
 <style scoped lang="scss">
 .logo {

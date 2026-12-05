@@ -2,15 +2,15 @@
 	<aside class="panel">
 		<div class="panel__row panel__row--keys" :class="{ 'is-pulse': flash === 'keys' }">
 			<img class="panel__icon panel__icon--key" :src="art.key" alt="" crossorigin="anonymous" />
-			<span class="panel__label">Ключі</span>
+			<span class="panel__label">{{ TEXTS.panel.keys }}</span>
 			<span class="panel__value panel__value--big">{{ display.keys }}</span>
 		</div>
 
-		<button v-if="dailyReady" class="panel__daily" type="button" @click="$emit('daily')">Забрати 3 ключі</button>
-		<p v-else class="panel__timer">Щоденні ключі через <b>{{ nextDaily }}</b></p>
+		<button v-if="dailyReady" class="panel__daily" type="button" @click="$emit('daily')">{{ TEXTS.panel.claim }}</button>
+		<p v-else class="panel__timer">{{ TEXTS.panel.timer }} <b>{{ nextDaily }}</b></p>
 
 		<div class="panel__row panel__row--shards" :class="{ 'is-pulse': flash === 'shards' }">
-			<span class="panel__label">Уламки</span>
+			<span class="panel__label">{{ TEXTS.panel.shards }}</span>
 			<span ref="shardsRow" class="panel__shards">
 				<img
 					v-for="slot in 3"
@@ -28,7 +28,7 @@
 
 		<div ref="coinsRow" class="panel__row" :class="{ 'is-pulse': flash === 'coins' || flash === 'artifact' }">
 			<img class="panel__icon" :src="art.coins" alt="" crossorigin="anonymous" />
-			<span class="panel__label">Монети</span>
+			<span class="panel__label">{{ TEXTS.panel.coins }}</span>
 			<span class="panel__value">{{ display.coins }}</span>
 		</div>
 
@@ -42,7 +42,7 @@
 		<div class="panel__line"></div>
 
 		<div class="panel__head">
-			<span class="panel__label">Артефакти</span>
+			<span class="panel__label">{{ TEXTS.panel.artifacts }}</span>
 			<span class="panel__count">{{ save.artifacts.length }} / {{ ARTIFACTS.length }}</span>
 		</div>
 		<ul class="panel__artifacts">
@@ -52,7 +52,7 @@
 				:ref="(element) => (artifactRefs[item.id] = element)"
 				class="panel__artifact"
 				:class="{ 'is-found': save.artifacts.includes(item.id), 'is-pulse': flash === 'artifact' && lastArtifact === item.id }"
-				:title="save.artifacts.includes(item.id) ? item.name : 'Ще не знайдено'"
+				:title="save.artifacts.includes(item.id) ? item.name : TEXTS.panel.notFound"
 			>
 				<img :src="art[item.id]" :alt="save.artifacts.includes(item.id) ? item.name : ''" crossorigin="anonymous" />
 			</li>
@@ -63,6 +63,7 @@
 <script setup>
 import gsap from 'gsap';
 import { ARTIFACTS, GEMS } from '~/constants/rewards';
+import { TEXTS } from '~/constants/texts';
 
 const props = defineProps({
 	save: { type: Object, required: true },

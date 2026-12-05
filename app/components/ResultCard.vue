@@ -5,12 +5,13 @@
 			<p class="result__title">{{ title }}</p>
 			<p class="result__text">{{ text }}</p>
 		</div>
-		<button class="result__button" type="button" @click="$emit('next')">Далі</button>
+		<button class="result__button" type="button" @click="$emit('next')">{{ TEXTS.result.next }}</button>
 	</div>
 </template>
 
 <script setup>
 import { ARTIFACTS, GEMS } from '~/constants/rewards';
+import { TEXTS } from '~/constants/texts';
 
 const props = defineProps({
 	reward: { type: Object, required: true },
@@ -23,21 +24,25 @@ const art = useArt();
 
 const title = computed(() => {
 	const reward = props.reward;
-	if (reward.kind === 'coins') return `+${reward.amount} ${plural(reward.amount, 'монета', 'монети', 'монет')}`;
+	if (reward.kind === 'coins') return `+${reward.amount} ${plural(reward.amount, TEXTS.result.coins)}`;
 	if (reward.kind === 'gems') {
 		const gem = GEMS.find((item) => item.id === reward.gem);
 		return `${reward.amount > 1 ? gem.many : gem.name} ×${reward.amount}`;
 	}
 	if (reward.kind === 'artifact') return ARTIFACTS.find((item) => item.id === reward.artifact).name;
-	return 'Порожньо';
+	return TEXTS.result.empty;
 });
 
 const text = computed(() => {
 	const reward = props.reward;
-	if (reward.kind === 'coins') return 'Монети вже в скарбничці.';
-	if (reward.kind === 'gems') return 'Самоцвіти лягли до інших.';
-	if (reward.kind === 'artifact') return reward.duplicate ? `Уже є в колекції — гном дав за нього ${reward.amount} ${plural(reward.amount, 'монету', 'монети', 'монет')}.` : 'Новий артефакт у колекції!';
-	return props.newKey ? 'Але три уламки склалися в новий ключ.' : 'Лише пил і павутина. Зате є уламок ключа.';
+	if (reward.kind === 'coins') return TEXTS.result.coinsText;
+	if (reward.kind === 'gems') return TEXTS.result.gemsText;
+	if (reward.kind === 'artifact') {
+		return reward.duplicate
+			? TEXTS.result.duplicateText(`${reward.amount} ${plural(reward.amount, TEXTS.result.coinsGiven)}`)
+			: TEXTS.result.artifactText;
+	}
+	return props.newKey ? TEXTS.result.newKeyText : TEXTS.result.shardText;
 });
 </script>
 

@@ -1,6 +1,6 @@
 <template>
 	<div class="preloader">
-		<p class="preloader__text">Відмикаємо скарбницю…</p>
+		<p class="preloader__text">{{ TEXTS.loading }}</p>
 		<div class="preloader__bar">
 			<span class="preloader__fill" :style="{ transform: `scaleX(${progress})` }"></span>
 		</div>
@@ -8,6 +8,8 @@
 </template>
 
 <script setup>
+import { TEXTS } from '~/constants/texts';
+
 defineProps({
 	progress: { type: Number, default: 0 },
 });
