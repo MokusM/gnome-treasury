@@ -124,6 +124,7 @@ async function onPick(index) {
 	game.spendKey();
 	pulse('keys');
 	const reward = game.roll(force);
+	game.hold(reward);
 	say(pick(PHRASES.pick));
 
 	const target = stagePoint(panel.value.slotOf(reward));

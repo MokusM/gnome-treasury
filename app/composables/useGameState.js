@@ -20,6 +20,7 @@ function freshSave() {
 		artifacts: [],
 		lastDaily: '',
 		opened: 0,
+		pending: null,
 	};
 }
 
@@ -106,9 +107,14 @@ export function useGameState() {
 		return { kind: 'empty', icon: 'key' };
 	}
 
+	function hold(reward) {
+		save.value.pending = reward;
+	}
+
 	function apply(reward) {
 		const state = save.value;
 		let newKey = false;
+		state.pending = null;
 
 		if (reward.kind === 'coins') state.coins += reward.amount;
 		if (reward.kind === 'gems') state.gems[reward.gem] += reward.amount;
@@ -127,5 +133,7 @@ export function useGameState() {
 		return { newKey };
 	}
 
-	return { save, dailyReady, nextDaily, collectionDone, claimDaily, spendKey, roll, apply };
+	if (save.value.pending) apply(save.value.pending);
+
+	return { save, dailyReady, nextDaily, collectionDone, claimDaily, spendKey, roll, hold, apply };
 }
