@@ -1,7 +1,15 @@
+import { META } from './app/constants/meta.js';
+
 const baseURL = process.env.NUXT_APP_BASE_URL || '/';
 const siteUrl = 'https://mokusm.github.io/gnome-treasury/';
-const title = 'Скарбниця гнома — міні-гра';
-const description = 'Міні-гра: гном-скарбник дає ключі, а ти відкриваєш скрині й збираєш монети, самоцвіти та артефакти.';
+const { title, description } = META.uk;
+const englishHead = [
+	"if (new URLSearchParams(location.search).get('lang') === 'en') {",
+	"document.documentElement.lang = 'en';",
+	`document.title = ${JSON.stringify(META.en.title)};`,
+	`document.querySelector('meta[name="description"]').content = ${JSON.stringify(META.en.description)};`,
+	'}',
+].join(' ');
 
 export default defineNuxtConfig({
 	compatibilityDate: '2026-11-30',
@@ -37,6 +45,7 @@ export default defineNuxtConfig({
 			],
 			link: [{ rel: 'icon', type: 'image/svg+xml', href: 'favicon.svg' }],
 			style: [{ innerHTML: 'html,body{background:#07090a}' }],
+			script: [{ innerHTML: englishHead, tagPosition: 'bodyOpen' }],
 		},
 	},
 	vite: {

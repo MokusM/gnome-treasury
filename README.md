@@ -16,7 +16,7 @@ npm run generate   # статичні файли в .output/public
 
 Параметри адреси:
 
-- `?lang=en` — англійська версія; без параметра гра українською. Тексти обох мов — у `app/constants/`;
+- `?lang=en` — англійська версія; без параметра гра українською. Тексти обох мов — у `app/constants/`, назва вкладки й description — у `constants/meta.js`. Назву вкладки, description і `<html lang>` перемикає інлайн-скрипт на початку `<body>` ще до запуску гри. og-теги лишаються українськими: сторінка статична, а прев'ю посилань у соцмережах і месенджерах скриптів не виконують;
 - `?reset` — стерти прогрес;
 - `?force=coins|gems|artifact|empty` — наперед задати вміст скрині (для знімків і перевірок);
 - `?slow=0.2` — сповільнити всю анімацію (від 0,05 до 1), щоб роздивитися кадри.
@@ -121,7 +121,7 @@ npm run generate   # статичні файли в .output/public
 app/
   components/   GameScreen (оркестрація раунду), ChestButtons (скрині для клавіатури й читача екрана), KeysPanel, HostBubble, ResultCard, GameLogo, GamePreloader
   composables/  useGameState (прогрес, ключі, нагороди), useStageScale (letterbox), useArt (адреси картинок)
-  constants/    layout (геометрія сцени), rewards (шанси й колекція), phrases (репліки гнома)
+  constants/    layout (геометрія сцени), rewards (шанси й колекція), phrases (репліки гнома), texts (тексти інтерфейсу uk і en), meta (назва вкладки й description)
   scene/        createScene (PixiJS, введення, політ нагород), lighting (шейдер стіни), torch, host, chests (таймлайни відкриття), effects, particles, textures
   utils/        plural (відмінювання числівників)
 scripts/prepare-art.sh

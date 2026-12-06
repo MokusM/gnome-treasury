@@ -1,9 +1,9 @@
 import { LANGUAGE } from '~/utils/language';
+import { META } from '~/constants/meta';
 
 const TEXTS_BY_LANGUAGE = {
 	uk: {
-		title: 'Скарбниця гнома — міні-гра',
-		description: 'Міні-гра: гном-скарбник дає ключі, а ти відкриваєш скрині й збираєш монети, самоцвіти та артефакти.',
+		...META.uk,
 		logo: { small: 'Скарбниця', big: 'гнома' },
 		loading: 'Відмикаємо скарбницю…',
 		error: 'Скарбниця не відчинилася: браузер не зміг запустити гру. Оновіть сторінку або спробуйте інший браузер.',
@@ -40,8 +40,7 @@ const TEXTS_BY_LANGUAGE = {
 		},
 	},
 	en: {
-		title: 'Gnome Treasury — a mini-game',
-		description: 'A mini-game: the gnome treasurer hands out keys, and you open chests and collect coins, gems and artifacts.',
+		...META.en,
 		logo: { small: 'Gnome', big: 'Treasury' },
 		loading: 'Unlocking the treasury…',
 		error: 'The treasury would not open: the browser could not start the game. Reload the page or try another browser.',
