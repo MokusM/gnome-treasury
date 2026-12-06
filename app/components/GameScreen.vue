@@ -27,7 +27,7 @@
 			</Transition>
 		</div>
 
-		<GamePreloader v-if="!ready" :progress="progress" />
+		<GamePreloader v-if="!ready" :progress="progress" :failed="failed" />
 
 		<div v-if="portrait" class="game__rotate">
 			<p>{{ TEXTS.rotate }}</p>
@@ -51,6 +51,7 @@ const stage = ref(null);
 const canvasHost = ref(null);
 const panel = ref(null);
 const ready = ref(false);
+const failed = ref(false);
 const shown = ref(false);
 const progress = ref(0);
 const busy = ref(false);
@@ -158,18 +159,24 @@ function claimDaily() {
 }
 
 onMounted(async () => {
-	scene = await createScene({
-		element: canvasHost.value,
-		art,
-		resolution: stageResolution(),
-		reduced: motion.value === 'reduce',
-		small: stageResolution() < 0.7,
-		speed,
-		onPick,
-		onProgress: (value) => {
-			progress.value = value;
-		},
-	});
+	try {
+		scene = await createScene({
+			element: canvasHost.value,
+			art,
+			resolution: stageResolution(),
+			reduced: motion.value === 'reduce',
+			small: stageResolution() < 0.7,
+			speed,
+			onPick,
+			onProgress: (value) => {
+				progress.value = value;
+			},
+		});
+	} catch (error) {
+		console.error(error);
+		failed.value = true;
+		return;
+	}
 	ready.value = true;
 	const intro = scene.intro();
 	setTimeout(() => {

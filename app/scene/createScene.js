@@ -41,7 +41,13 @@ export async function createScene({ element, art, resolution, reduced, small, sp
 	names.forEach((name) => {
 		if (!Assets.cache.has(name)) Assets.add({ alias: name, src: art[name] });
 	});
-	const loaded = await Assets.load(names, onProgress);
+	let loaded;
+	try {
+		loaded = await Assets.load(names, onProgress);
+	} catch (error) {
+		app.destroy(true);
+		throw error;
+	}
 	const tex = { ...loaded, background: loaded[small ? 'background-small' : 'background'] };
 	tex.blink = loaded['dwarf-blink'];
 

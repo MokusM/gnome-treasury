@@ -1,7 +1,8 @@
 <template>
 	<div class="preloader">
-		<p class="preloader__text">{{ TEXTS.loading }}</p>
-		<div class="preloader__bar">
+		<p v-if="failed" class="preloader__error" role="alert">{{ TEXTS.error }}</p>
+		<p v-else class="preloader__text">{{ TEXTS.loading }}</p>
+		<div v-if="!failed" class="preloader__bar">
 			<span class="preloader__fill" :style="{ transform: `scaleX(${progress})` }"></span>
 		</div>
 	</div>
@@ -12,6 +13,7 @@ import { TEXTS } from '~/constants/texts';
 
 defineProps({
 	progress: { type: Number, default: 0 },
+	failed: { type: Boolean, default: false },
 });
 </script>
 
@@ -33,6 +35,16 @@ defineProps({
 		font-family: $font-title;
 		font-size: 22px;
 		letter-spacing: 0.08em;
+	}
+
+	&__error {
+		max-width: 520px;
+		margin: 0;
+		padding: 0 24px;
+		color: $light;
+		font-size: 20px;
+		line-height: 1.4;
+		text-align: center;
 	}
 
 	&__bar {
