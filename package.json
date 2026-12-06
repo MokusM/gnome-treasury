@@ -3,7 +3,7 @@
 	"private": true,
 	"version": "1.0.0",
 	"type": "module",
-	"description": "Скарбниця гнома — міні-гра з відкриттям сундуків, ремастер тестового завдання.",
+	"description": "Скарбниця гнома — міні-гра з відкриттям скринь, ремастер тестового завдання.",
 	"scripts": {
 		"dev": "nuxt dev --port 5187",
 		"generate": "nuxt generate",
