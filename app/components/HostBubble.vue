@@ -1,6 +1,7 @@
 <template>
-	<div class="bubble" aria-live="polite">
-		<p class="bubble__text">{{ shown }}<span class="bubble__ghost">{{ rest }}</span></p>
+	<div class="bubble">
+		<p class="bubble__text" aria-hidden="true">{{ shown }}<span class="bubble__ghost">{{ rest }}</span></p>
+		<p class="bubble__spoken" aria-live="polite">{{ text }}</p>
 	</div>
 </template>
 
@@ -50,6 +51,17 @@ onBeforeUnmount(() => clearInterval(timer));
 
 	&__ghost {
 		visibility: hidden;
+	}
+
+	&__spoken {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		padding: 0;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
 	}
 }
 </style>
