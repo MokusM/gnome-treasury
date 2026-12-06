@@ -16,7 +16,7 @@ export default defineNuxtConfig({
 	ssr: false,
 	devtools: { enabled: false },
 	telemetry: false,
-	modules: ['@vueuse/nuxt'],
+	modules: ['@vueuse/nuxt', '@nuxt/eslint'],
 	css: [
 		'@fontsource/alegreya-sc/500.css',
 		'@fontsource/alegreya-sc/700.css',

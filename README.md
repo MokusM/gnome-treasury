@@ -10,6 +10,7 @@
 npm install
 npm run dev        # http://localhost:5187
 npm run generate   # статичні файли в .output/public
+npm run lint       # ESLint: правила @nuxt/eslint, конфіг у eslint.config.mjs
 ```
 
 Для роботи з підтеки: `NUXT_APP_BASE_URL=/gnome-treasury/ npm run generate`. У Git Bash додавай ще `MSYS_NO_PATHCONV=1`, бо інакше `/gnome-treasury/` перетвориться на шлях Windows.
