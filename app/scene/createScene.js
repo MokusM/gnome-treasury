@@ -88,8 +88,10 @@ export async function createScene({ element, art, resolution, reduced, small, sp
 			host.lookAt(chest.center.x);
 		});
 		chest.cell.on('pointerout', () => {
-			if (hovered === chest) hovered = null;
 			chest.setHover(false);
+			if (hovered !== chest) return;
+			hovered = null;
+			if (enabled) host.lookAway();
 		});
 		chest.cell.on('pointertap', () => {
 			if (enabled) onPick(chest.index);

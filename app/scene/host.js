@@ -99,6 +99,7 @@ export function createHost(textures, dot) {
 		ground.alpha = 0.45 + air * 0.55;
 		contact.scale.set(4.1 * (0.75 + air * 0.25), 0.34);
 		tip.alpha = 0.75 * Math.max(0, 1 + pose.staffLift / 30);
+		tip.x = -242 - Math.sin(staff.rotation) * 668;
 
 		const light = Math.max(0.55, Math.min(1, brightness + 0.35)) * (0.25 + pose.shown * 0.75);
 		const value = Math.round(light * 255);
@@ -110,8 +111,12 @@ export function createHost(textures, dot) {
 	}
 
 	function lookAt(x) {
-		const target = Math.max(-0.05, Math.min(0.02, (x - HOST.x) / 9000));
-		gsap.to(pose, { lean: target, staff: -0.05, duration: 0.6, ease: 'power2.out', overwrite: 'auto' });
+		const reach = Math.max(0, Math.min(1, (HOST.x - x - 700) / 500));
+		gsap.to(pose, { lean: -0.01 - reach * 0.03, staff: -0.03 - reach * 0.09, duration: 0.6, ease: 'power2.out', overwrite: 'auto' });
+	}
+
+	function lookAway() {
+		gsap.to(pose, { lean: 0, staff: 0, duration: 0.6, ease: 'power2.inOut', overwrite: 'auto' });
 	}
 
 	function relax() {
@@ -146,5 +151,5 @@ export function createHost(textures, dot) {
 			.to(pose, { staff: 0.045, hand: -0.06, duration: 0.7, ease: 'power2.inOut' }, 0.2);
 	}
 
-	return { root, update, enter, lookAt, relax, cheer, sigh };
+	return { root, update, enter, lookAt, lookAway, relax, cheer, sigh };
 }
