@@ -109,7 +109,9 @@ export async function createScene({ element, art, resolution, reduced, small, sp
 	chests.forEach((chest) => {
 		chest.cell.on('pointerover', () => hover(chest.index));
 		chest.cell.on('pointerout', () => leave(chest.index));
-		chest.cell.on('pointertap', () => pick(chest.index));
+		chest.cell.on('pointertap', (event) => {
+			if (event.button === 0) pick(chest.index);
+		});
 	});
 
 	app.stage.eventMode = 'static';
