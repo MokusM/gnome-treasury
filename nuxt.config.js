@@ -1,4 +1,7 @@
 const baseURL = process.env.NUXT_APP_BASE_URL || '/';
+const siteUrl = 'https://mokusm.github.io/gnome-treasury/';
+const title = 'Скарбниця гнома — міні-гра';
+const description = 'Міні-гра: гном-скарбник дає ключі, а ти відкриваєш скрині й збираєш монети, самоцвіти та артефакти.';
 
 export default defineNuxtConfig({
 	compatibilityDate: '2026-11-30',
@@ -17,15 +20,20 @@ export default defineNuxtConfig({
 		baseURL,
 		head: {
 			htmlAttrs: { lang: 'uk' },
-			title: 'Скарбниця гнома — міні-гра',
+			title,
 			meta: [
 				{ charset: 'utf-8' },
 				{ name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
 				{ name: 'theme-color', content: '#07090a' },
-				{
-					name: 'description',
-					content: 'Міні-гра: гном-скарбник дає ключі, а ти відкриваєш сундуки й збираєш монети, самоцвіти та артефакти.',
-				},
+				{ name: 'description', content: description },
+				{ property: 'og:type', content: 'website' },
+				{ property: 'og:url', content: siteUrl },
+				{ property: 'og:title', content: title },
+				{ property: 'og:description', content: description },
+				{ property: 'og:image', content: `${siteUrl}og.jpg` },
+				{ property: 'og:image:width', content: '1200' },
+				{ property: 'og:image:height', content: '630' },
+				{ name: 'twitter:card', content: 'summary_large_image' },
 			],
 			link: [{ rel: 'icon', type: 'image/svg+xml', href: 'favicon.svg' }],
 			style: [{ innerHTML: 'html,body{background:#07090a}' }],
