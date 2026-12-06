@@ -8,6 +8,10 @@ const TEXTS_BY_LANGUAGE = {
 		loading: 'Відмикаємо скарбницю…',
 		error: 'Скарбниця не відчинилася: браузер не зміг запустити гру. Оновіть сторінку або спробуйте інший браузер.',
 		rotate: 'Поверніть телефон горизонтально — скарбниця не вміщується стоячи.',
+		chests: {
+			group: 'Скрині',
+			label: (number) => `Скриня ${number} з 9`,
+		},
 		hint: {
 			keys: 'Один ключ відкриває одну скриню. Оберіть будь-яку.',
 			daily: 'Ключі скінчилися — заберіть щоденну порцію на панелі.',
@@ -42,6 +46,10 @@ const TEXTS_BY_LANGUAGE = {
 		loading: 'Unlocking the treasury…',
 		error: 'The treasury would not open: the browser could not start the game. Reload the page or try another browser.',
 		rotate: 'Turn your phone sideways: the treasury does not fit upright.',
+		chests: {
+			group: 'Chests',
+			label: (number) => `Chest ${number} of 9`,
+		},
 		hint: {
 			keys: 'One key opens one chest. Pick any of them.',
 			daily: 'Out of keys: collect your daily ones on the panel.',

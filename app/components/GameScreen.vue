@@ -5,6 +5,8 @@
 		<div ref="stage" class="game__stage" :style="style">
 			<div ref="canvasHost" class="game__canvas"></div>
 
+			<ChestButtons v-if="ready" @pick="pickChest" @focus="focusChest" @blur="blurChest" />
+
 			<GameLogo class="game__logo" :class="{ 'is-shown': shown }" />
 
 			<HostBubble class="game__bubble" :class="{ 'is-shown': shown }" :text="phrase" />
@@ -65,6 +67,7 @@ const force = query.get('force');
 const speed = Math.min(1, Math.max(0.05, Number(query.get('slow')) || 1));
 let scene = null;
 let openIndex = -1;
+let focusedIndex = -1;
 let resultTimer = null;
 let idleTimer = null;
 
@@ -149,7 +152,22 @@ async function finishRound() {
 	result.value = null;
 	await scene.close(openIndex);
 	busy.value = false;
+	if (focusedIndex >= 0) scene.hover(focusedIndex);
 	sayStatus();
+}
+
+function pickChest(index) {
+	if (scene) scene.pick(index);
+}
+
+function focusChest(index) {
+	focusedIndex = index;
+	if (scene) scene.hover(index);
+}
+
+function blurChest(index) {
+	if (focusedIndex === index) focusedIndex = -1;
+	if (scene) scene.leave(index);
 }
 
 function claimDaily() {
@@ -185,6 +203,7 @@ onMounted(async () => {
 	}, 1700);
 	await intro;
 	scene.setEnabled(true);
+	if (focusedIndex >= 0) scene.hover(focusedIndex);
 });
 
 watch([scale, pixelRatio], () => {

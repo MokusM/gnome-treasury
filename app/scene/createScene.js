@@ -86,22 +86,30 @@ export async function createScene({ element, art, resolution, reduced, small, sp
 	let enabled = false;
 	let hovered = null;
 
+	function hover(index) {
+		if (!enabled) return;
+		const chest = chests[index];
+		hovered = chest;
+		chest.setHover(true);
+		host.lookAt(chest.center.x);
+	}
+
+	function leave(index) {
+		const chest = chests[index];
+		chest.setHover(false);
+		if (hovered !== chest) return;
+		hovered = null;
+		if (enabled) host.lookAway();
+	}
+
+	function pick(index) {
+		if (enabled) onPick(index);
+	}
+
 	chests.forEach((chest) => {
-		chest.cell.on('pointerover', () => {
-			if (!enabled) return;
-			hovered = chest;
-			chest.setHover(true);
-			host.lookAt(chest.center.x);
-		});
-		chest.cell.on('pointerout', () => {
-			chest.setHover(false);
-			if (hovered !== chest) return;
-			hovered = null;
-			if (enabled) host.lookAway();
-		});
-		chest.cell.on('pointertap', () => {
-			if (enabled) onPick(chest.index);
-		});
+		chest.cell.on('pointerover', () => hover(chest.index));
+		chest.cell.on('pointerout', () => leave(chest.index));
+		chest.cell.on('pointertap', () => pick(chest.index));
 	});
 
 	app.stage.eventMode = 'static';
@@ -216,5 +224,5 @@ export async function createScene({ element, art, resolution, reduced, small, sp
 		app.destroy(true, { children: true, texture: false });
 	}
 
-	return { app, intro, open, close, deny, setEnabled, setResolution, destroy };
+	return { app, intro, open, close, deny, hover, leave, pick, setEnabled, setResolution, destroy };
 }

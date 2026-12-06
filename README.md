@@ -21,6 +21,8 @@ npm run generate   # статичні файли в .output/public
 - `?force=coins|gems|artifact|empty` — наперед задати вміст скрині (для знімків і перевірок);
 - `?slow=0.2` — сповільнити всю анімацію (від 0,05 до 1), щоб роздивитися кадри.
 
+З клавіатури: Tab або стрілки вибирають скриню, Enter чи пробіл відкривають. Над canvas лежать невидимі кнопки з `aria-label` (`ChestButtons.vue`), фокус показано золотою рамкою навколо ніші й підсвіткою скрині.
+
 ## Що змінилося проти оригіналу
 
 | | Оригінал | Ремастер |
@@ -117,7 +119,7 @@ npm run generate   # статичні файли в .output/public
 
 ```
 app/
-  components/   GameScreen (оркестрація раунду), KeysPanel, HostBubble, ResultCard, GameLogo, GamePreloader
+  components/   GameScreen (оркестрація раунду), ChestButtons (скрині для клавіатури й читача екрана), KeysPanel, HostBubble, ResultCard, GameLogo, GamePreloader
   composables/  useGameState (прогрес, ключі, нагороди), useStageScale (letterbox), useArt (адреси картинок)
   constants/    layout (геометрія сцени), rewards (шанси й колекція), phrases (репліки гнома)
   scene/        createScene (PixiJS, введення, політ нагород), lighting (шейдер стіни), torch, host, chests (таймлайни відкриття), effects, particles, textures
