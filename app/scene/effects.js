@@ -83,7 +83,7 @@ export function createEffects(textures, art, quality) {
 
 	function burst(x, y) {
 		flash.position.set(x, y);
-		gsap.fromTo(flash, { alpha: 1 }, { alpha: 0, duration: 0.6, ease: 'power2.out' });
+		gsap.fromTo(flash, { alpha: quality < 1 ? 0.3 : 1 }, { alpha: 0, duration: 0.6, ease: 'power2.out' });
 		gsap.fromTo(flash.scale, { x: 0.5, y: 0.5 }, { x: 7, y: 5, duration: 0.6, ease: 'power3.out' });
 		gsap.fromTo(white, { alpha: quality < 1 ? 0.08 : 0.32 }, { alpha: 0, duration: 0.45, ease: 'power2.out' });
 

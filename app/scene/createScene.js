@@ -60,7 +60,7 @@ export async function createScene({ element, art, resolution, reduced, small, sp
 
 	const lighting = createLighting(tex.background);
 	const torch = createTorch(textures, lighting, quality);
-	const host = createHost(tex, textures.dot);
+	const host = createHost(tex, textures.dot, reduced);
 	const fx = createEffects(textures, tex, quality);
 	const grid = new Container();
 	const chests = Array.from({ length: 9 }, (_, index) => createChest(index, tex, textures, glowTexture));

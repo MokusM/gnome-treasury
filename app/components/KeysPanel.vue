@@ -290,6 +290,12 @@ defineExpose({ slotOf });
 	}
 }
 
+@media (prefers-reduced-motion: reduce) {
+	.panel .is-pulse {
+		animation-name: pulse-soft;
+	}
+}
+
 @keyframes pulse {
 	0% {
 		filter: brightness(1);
@@ -304,6 +310,17 @@ defineExpose({ slotOf });
 	100% {
 		filter: brightness(1);
 		transform: scale(1);
+	}
+}
+
+@keyframes pulse-soft {
+	0%,
+	100% {
+		filter: brightness(1);
+	}
+
+	25% {
+		filter: brightness(1.3);
 	}
 }
 </style>

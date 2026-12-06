@@ -244,7 +244,7 @@ export function createChest(index, art, textures, glowTexture) {
 			trollMask.visible = true;
 		}, null, 1.75);
 		tl.fromTo(troll, { y: trollRest }, { y: trollRest - troll.height * 0.92, duration: 0.42, ease: 'back.out(2.2)' }, 1.75);
-		tl.to(troll, { rotation: 0.09, duration: 0.11, yoyo: true, repeat: 7, ease: 'sine.inOut' }, 2.15);
+		if (!reduced) tl.to(troll, { rotation: 0.09, duration: 0.11, yoyo: true, repeat: 7, ease: 'sine.inOut' }, 2.15);
 		tl.to(troll, { y: trollRest, rotation: 0, duration: 0.3, ease: 'back.in(2)' }, 3.25);
 		tl.call(() => {
 			troll.visible = false;

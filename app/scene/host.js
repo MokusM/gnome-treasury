@@ -11,7 +11,7 @@ function joint(texture, pivot, width, height) {
 	return holder;
 }
 
-export function createHost(textures, dot) {
+export function createHost(textures, dot, reduced) {
 	const root = new Container();
 	root.position.set(HOST.x, HOST.y);
 
@@ -143,12 +143,10 @@ export function createHost(textures, dot) {
 
 	function sigh() {
 		busy = true;
-		gsap
-			.timeline()
-			.to(pose, { shake: 1, duration: 0.15 })
-			.to(pose, { shake: 0, duration: 0.9, ease: 'power2.in' })
-			.to(pose, { lift: -6, duration: 0.4, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 0.2)
-			.to(pose, { staff: 0.045, hand: -0.06, duration: 0.7, ease: 'power2.inOut' }, 0.2);
+		const tl = gsap.timeline();
+		if (!reduced) tl.to(pose, { shake: 1, duration: 0.15 }).to(pose, { shake: 0, duration: 0.9, ease: 'power2.in' });
+		tl.to(pose, { lift: -6, duration: 0.4, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 0.2);
+		tl.to(pose, { staff: 0.045, hand: -0.06, duration: 0.7, ease: 'power2.inOut' }, 0.2);
 	}
 
 	return { root, update, enter, lookAt, lookAway, relax, cheer, sigh };
