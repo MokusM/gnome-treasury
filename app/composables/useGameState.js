@@ -11,21 +11,104 @@ import {
 	START_KEYS,
 } from '~/constants/rewards';
 
+const SAVE_KEY = 'chest-save';
+const SAVE_VERSION = 2;
+const GEM_IDS = GEMS.map((gem) => gem.id);
+const ARTIFACT_IDS = ARTIFACTS.map((artifact) => artifact.id);
+
 function freshSave() {
 	return {
+		version: SAVE_VERSION,
 		keys: START_KEYS,
 		shards: 0,
 		coins: 0,
-		gems: { emerald: 0, ruby: 0, sapphire: 0 },
+		gems: Object.fromEntries(GEM_IDS.map((id) => [id, 0])),
 		artifacts: [],
-		lastDaily: '',
-		opened: 0,
+		lastDaily: Date.now(),
 		pending: null,
 	};
 }
 
-function dayKey(date) {
-	return `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
+function isCount(value) {
+	return Number.isSafeInteger(value) && value >= 0;
+}
+
+function countOr(value, fallback) {
+	return isCount(value) ? value : fallback;
+}
+
+function nextMidnight(time) {
+	const date = new Date(time);
+	date.setHours(24, 0, 0, 0);
+	return date.getTime();
+}
+
+function readLastDaily(value, fallback) {
+	if (Number.isFinite(value)) return value;
+	if (value === '') return 0;
+	const parts = typeof value === 'string' ? value.split('-').map(Number) : [];
+	if (parts.length === 3 && parts.every(Number.isInteger)) return new Date(parts[0], parts[1] - 1, parts[2]).getTime();
+	return fallback;
+}
+
+function coinsReward(amount) {
+	return { kind: 'coins', icon: 'coins', amount };
+}
+
+function gemsReward(gem, amount) {
+	return { kind: 'gems', icon: gem, gem, amount };
+}
+
+function artifactReward(artifact, duplicate) {
+	return duplicate
+		? { kind: 'artifact', icon: artifact, artifact, duplicate: true, amount: DUPLICATE_COINS }
+		: { kind: 'artifact', icon: artifact, artifact, duplicate: false };
+}
+
+function emptyReward() {
+	return { kind: 'empty', icon: 'key' };
+}
+
+function readReward(reward) {
+	if (!reward || typeof reward !== 'object') return null;
+	if (reward.kind === 'empty') return emptyReward();
+	if (reward.kind === 'coins' && isCount(reward.amount)) return coinsReward(reward.amount);
+	if (reward.kind === 'gems' && GEM_IDS.includes(reward.gem) && isCount(reward.amount)) return gemsReward(reward.gem, reward.amount);
+	if (reward.kind === 'artifact' && ARTIFACT_IDS.includes(reward.artifact)) return artifactReward(reward.artifact, reward.duplicate === true);
+	return null;
+}
+
+function readSave(raw) {
+	const fresh = freshSave();
+	let data;
+	try {
+		data = JSON.parse(raw);
+	} catch {
+		return fresh;
+	}
+	if (!data || typeof data !== 'object' || Array.isArray(data)) return fresh;
+
+	const gems = data.gems && typeof data.gems === 'object' ? data.gems : {};
+	const artifacts = Array.isArray(data.artifacts) ? data.artifacts : [];
+
+	return {
+		version: SAVE_VERSION,
+		keys: countOr(data.keys, fresh.keys),
+		shards: Math.min(SHARDS_PER_KEY - 1, countOr(data.shards, 0)),
+		coins: countOr(data.coins, 0),
+		gems: Object.fromEntries(GEM_IDS.map((id) => [id, countOr(gems[id], 0)])),
+		artifacts: [...new Set(artifacts)].filter((id) => ARTIFACT_IDS.includes(id)),
+		lastDaily: readLastDaily(data.lastDaily, fresh.lastDaily),
+		pending: readReward(data.pending),
+	};
+}
+
+function saveStorage() {
+	try {
+		return window.localStorage;
+	} catch {
+		return undefined;
+	}
 }
 
 function randomInt(min, max) {
@@ -47,19 +130,23 @@ function pickKind() {
 }
 
 export function useGameState() {
-	if (new URLSearchParams(location.search).has('reset')) {
-		localStorage.removeItem('chest-save');
+	const storage = saveStorage();
+
+	if (import.meta.dev && storage && new URLSearchParams(location.search).has('reset')) {
+		storage.removeItem(SAVE_KEY);
 	}
 
-	const save = useStorage('chest-save', freshSave(), localStorage, { mergeDefaults: true });
+	const save = useStorage(SAVE_KEY, freshSave, storage, {
+		serializer: { read: readSave, write: JSON.stringify },
+	});
 	const now = useNow({ interval: 1000 });
 
-	const dailyReady = computed(() => save.value.lastDaily !== dayKey(now.value));
+	const dailyAt = computed(() => nextMidnight(save.value.lastDaily));
+
+	const dailyReady = computed(() => now.value.getTime() >= dailyAt.value);
 
 	const nextDaily = computed(() => {
-		const midnight = new Date(now.value);
-		midnight.setHours(24, 0, 0, 0);
-		const left = Math.max(0, Math.floor((midnight - now.value) / 1000));
+		const left = Math.max(0, Math.floor((dailyAt.value - now.value.getTime()) / 1000));
 		const hours = String(Math.floor(left / 3600)).padStart(2, '0');
 		const minutes = String(Math.floor((left % 3600) / 60)).padStart(2, '0');
 		const seconds = String(left % 60).padStart(2, '0');
@@ -69,42 +156,32 @@ export function useGameState() {
 	const collectionDone = computed(() => save.value.artifacts.length === ARTIFACTS.length);
 
 	function claimDaily() {
-		if (!dailyReady.value) return false;
+		if (Date.now() < dailyAt.value) return false;
 		save.value.keys += DAILY_KEYS;
-		save.value.lastDaily = dayKey(new Date());
+		save.value.lastDaily = Date.now();
 		return true;
 	}
 
 	function spendKey() {
 		if (save.value.keys < 1) return false;
 		save.value.keys -= 1;
-		save.value.opened += 1;
 		return true;
 	}
 
 	function roll(force) {
 		const kind = ['empty', 'coins', 'gems', 'artifact'].includes(force) ? force : pickKind();
 
-		if (kind === 'coins') {
-			return { kind, icon: 'coins', amount: randomInt(COINS.min, COINS.max) };
-		}
+		if (kind === 'coins') return coinsReward(randomInt(COINS.min, COINS.max));
 
-		if (kind === 'gems') {
-			const gem = pick(GEMS);
-			return { kind, icon: gem.id, gem: gem.id, amount: randomInt(GEM_COUNT.min, GEM_COUNT.max) };
-		}
+		if (kind === 'gems') return gemsReward(pick(GEM_IDS), randomInt(GEM_COUNT.min, GEM_COUNT.max));
 
 		if (kind === 'artifact') {
-			const missing = ARTIFACTS.filter((item) => !save.value.artifacts.includes(item.id));
-			if (!missing.length) {
-				const artifact = pick(ARTIFACTS);
-				return { kind, icon: artifact.id, artifact: artifact.id, duplicate: true, amount: DUPLICATE_COINS };
-			}
-			const artifact = pick(missing);
-			return { kind, icon: artifact.id, artifact: artifact.id, duplicate: false };
+			const missing = ARTIFACT_IDS.filter((id) => !save.value.artifacts.includes(id));
+			if (!missing.length) return artifactReward(pick(ARTIFACT_IDS), true);
+			return artifactReward(pick(missing), false);
 		}
 
-		return { kind: 'empty', icon: 'key' };
+		return emptyReward();
 	}
 
 	function hold(reward) {
@@ -119,7 +196,7 @@ export function useGameState() {
 		if (reward.kind === 'coins') state.coins += reward.amount;
 		if (reward.kind === 'gems') state.gems[reward.gem] += reward.amount;
 		if (reward.kind === 'artifact' && reward.duplicate) state.coins += reward.amount;
-		if (reward.kind === 'artifact' && !reward.duplicate) state.artifacts.push(reward.artifact);
+		if (reward.kind === 'artifact' && !reward.duplicate && !state.artifacts.includes(reward.artifact)) state.artifacts.push(reward.artifact);
 
 		if (reward.kind === 'empty') {
 			state.shards += 1;
