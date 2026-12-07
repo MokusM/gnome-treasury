@@ -2,7 +2,7 @@
 	<main class="game">
 		<div class="game__backdrop" :class="{ 'is-shown': ready }" :style="{ backgroundImage: `url(${art['background-small']})` }"></div>
 
-		<div ref="stage" class="game__stage" :style="style">
+		<div ref="stage" class="game__stage" :style="style" :inert="portrait">
 			<div ref="canvasHost" class="game__canvas"></div>
 
 			<ChestButtons v-if="ready" @pick="pickChest" @focus="focusChest" @blur="blurChest" />
@@ -176,6 +176,13 @@ function claimDaily() {
 	say(PHRASES.daily);
 }
 
+function pauseGame(paused) {
+	if (!scene) return;
+	scene.setPaused(paused);
+	clearTimeout(resultTimer);
+	if (!paused && result.value) resultTimer = setTimeout(finishRound, 3200);
+}
+
 onMounted(async () => {
 	try {
 		scene = await createScene({
@@ -196,6 +203,7 @@ onMounted(async () => {
 		return;
 	}
 	ready.value = true;
+	if (portrait.value) pauseGame(true);
 	const intro = scene.intro();
 	setTimeout(() => {
 		shown.value = true;
@@ -209,6 +217,8 @@ onMounted(async () => {
 watch([scale, pixelRatio], () => {
 	if (scene) scene.setResolution(stageResolution());
 });
+
+watch(portrait, pauseGame);
 
 onBeforeUnmount(() => {
 	clearTimeout(resultTimer);

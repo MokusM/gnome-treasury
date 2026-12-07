@@ -222,9 +222,19 @@ export async function createScene({ element, art, resolution, reduced, small, sp
 		app.renderer.resize(STAGE.width, STAGE.height, value);
 	}
 
+	function setPaused(paused) {
+		if (paused) {
+			app.ticker.stop();
+			gsap.globalTimeline.pause();
+		} else {
+			app.ticker.start();
+			gsap.globalTimeline.resume();
+		}
+	}
+
 	function destroy() {
 		app.destroy(true, { children: true, texture: false });
 	}
 
-	return { intro, open, close, deny, hover, leave, pick, setEnabled, setResolution, destroy };
+	return { intro, open, close, deny, hover, leave, pick, setEnabled, setResolution, setPaused, destroy };
 }
