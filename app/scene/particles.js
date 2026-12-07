@@ -22,12 +22,13 @@ export function createEmitter(parent, texture, blendMode = 'normal') {
 	});
 	parent.addChild(container);
 	const items = [];
+	const free = [];
+	let dirty = false;
 
 	function spawn(options) {
-		const particle = new Particle({ texture, anchorX: 0.5, anchorY: 0.5, alpha: 0 });
-		container.addParticle(particle);
-		items.push({
-			particle,
+		const item = free.pop() ?? { particle: new Particle({ texture, anchorX: 0.5, anchorY: 0.5 }) };
+		item.particle.alpha = 0;
+		Object.assign(item, {
 			x: options.x,
 			y: options.y,
 			vx: options.vx ?? 0,
@@ -47,17 +48,22 @@ export function createEmitter(parent, texture, blendMode = 'normal') {
 			sway: options.sway ?? 0,
 			colors: options.colors ?? [0xffffff],
 		});
+		items.push(item);
+		container.particleChildren.push(item.particle);
+		dirty = true;
 	}
 
 	function update(seconds) {
-		for (let i = items.length - 1; i >= 0; i -= 1) {
+		const particles = container.particleChildren;
+		let alive = 0;
+
+		for (let i = 0; i < items.length; i += 1) {
 			const item = items[i];
 			item.age += seconds;
 			const t = item.age / item.life;
 
 			if (t >= 1) {
-				container.removeParticle(item.particle);
-				items.splice(i, 1);
+				free.push(item);
 				continue;
 			}
 
@@ -78,8 +84,23 @@ export function createEmitter(parent, texture, blendMode = 'normal') {
 			particle.scaleY = scale;
 			particle.alpha = item.alpha * fade;
 			particle.tint = colorAt(item.colors, t);
+
+			items[alive] = item;
+			particles[alive] = particle;
+			alive += 1;
+		}
+
+		if (alive !== items.length) {
+			items.length = alive;
+			particles.length = alive;
+			dirty = true;
+		}
+
+		if (dirty) {
+			container.update();
+			dirty = false;
 		}
 	}
 
-	return { container, spawn, update, get count() { return items.length; } };
+	return { spawn, update };
 }

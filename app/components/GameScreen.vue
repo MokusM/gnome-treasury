@@ -78,7 +78,7 @@ const hint = computed(() => {
 });
 
 function stageResolution() {
-	return Math.min(2, Math.max(0.5, scale.value * pixelRatio.value));
+	return Math.min(1.5, Math.max(0.5, scale.value * pixelRatio.value));
 }
 
 function stagePoint(element) {
