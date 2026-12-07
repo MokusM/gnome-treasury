@@ -62,7 +62,7 @@ const result = ref(null);
 const resultKey = ref(false);
 const flash = ref('');
 
-const query = new URLSearchParams(location.search);
+const query = new URLSearchParams(import.meta.dev ? location.search : '');
 const force = query.get('force');
 const speed = Math.min(1, Math.max(0.05, Number(query.get('slow')) || 1));
 let scene = null;
