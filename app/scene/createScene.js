@@ -49,7 +49,7 @@ export async function createScene({ element, art, resolution, reduced, small, sp
 		throw error;
 	}
 	const tex = { ...loaded, background: loaded[small ? 'background-small' : 'background'] };
-	tex.blink = loaded['dwarf-blink'];
+	tex.blink = loaded['gnome-blink'];
 
 	const quality = reduced ? 0.35 : 1;
 	const textures = createTextures();

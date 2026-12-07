@@ -34,10 +34,10 @@ crop_fit $RAW/button.png $OUT/button.webp 560
 crop_fit $RAW/bubble.png $OUT/bubble.webp 600
 
 RIG=frames/rig
-webp $RIG/body.png "null" $OUT/dwarf-body.webp 86
-webp $RIG/staff.png "null" $OUT/dwarf-staff.webp 88
-webp $RIG/hand.png "null" $OUT/dwarf-hand.webp 90
-webp $RAW/dwarf-blink.png "crop=150:70:270:112,format=rgba,geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='alpha(X,Y)*clip((1-hypot((X-75)/75,(Y-35)/35))*3,0,1)'" $OUT/dwarf-blink.webp 90
+webp $RIG/body.png "null" $OUT/gnome-body.webp 86
+webp $RIG/staff.png "null" $OUT/gnome-staff.webp 88
+webp $RIG/hand.png "null" $OUT/gnome-hand.webp 90
+webp $RAW/gnome-blink.png "crop=150:70:270:112,format=rgba,geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='alpha(X,Y)*clip((1-hypot((X-75)/75,(Y-35)/35))*3,0,1)'" $OUT/gnome-blink.webp 90
 
 names_icons=(key coins coin emerald ruby sapphire)
 names_artifacts=(crown amulet goblet ring dagger stone)

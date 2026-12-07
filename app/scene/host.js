@@ -15,8 +15,8 @@ export function createHost(textures, dot, reduced) {
 	const root = new Container();
 	root.position.set(HOST.x, HOST.y);
 
-	const width = textures['dwarf-body'].width;
-	const height = textures['dwarf-body'].height;
+	const width = textures['gnome-body'].width;
+	const height = textures['gnome-body'].height;
 
 	const ground = new Container();
 	ground.scale.set(HOST.scale);
@@ -35,9 +35,9 @@ export function createHost(textures, dot, reduced) {
 	ground.addChild(pool, cast, contact, tip);
 
 	const body = new Container();
-	const figure = new Sprite({ texture: textures['dwarf-body'], anchor: { x: 0.5, y: 1 } });
-	const staff = joint(textures['dwarf-staff'], STAFF_PIVOT, width, height);
-	const hand = joint(textures['dwarf-hand'], HAND_PIVOT, width, height);
+	const figure = new Sprite({ texture: textures['gnome-body'], anchor: { x: 0.5, y: 1 } });
+	const staff = joint(textures['gnome-staff'], STAFF_PIVOT, width, height);
+	const hand = joint(textures['gnome-hand'], HAND_PIVOT, width, height);
 	const blink = new Sprite({ texture: textures.blink, visible: false });
 	blink.position.set(BLINK.x - width / 2, BLINK.y - height);
 	body.addChild(figure, staff, hand, blink);
