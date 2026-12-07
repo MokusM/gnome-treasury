@@ -40,7 +40,7 @@ const ARTIFACTS_BY_LANGUAGE = {
 	en: [
 		{ id: 'crown', name: 'Crown of the King under the Mountain' },
 		{ id: 'amulet', name: 'Amber amulet' },
-		{ id: 'goblet', name: 'Jewelled goblet' },
+		{ id: 'goblet', name: 'Jeweled goblet' },
 		{ id: 'ring', name: 'Ruby ring' },
 		{ id: 'dagger', name: 'Ceremonial dagger' },
 		{ id: 'stone', name: 'Knot stone' },
