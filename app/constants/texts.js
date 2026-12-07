@@ -41,7 +41,7 @@ const TEXTS_BY_LANGUAGE = {
 	},
 	en: {
 		...META.en,
-		logo: { small: 'Gnome', big: 'Treasury' },
+		logo: { small: 'The Gnome’s', big: 'Treasury' },
 		loading: 'Unlocking the treasury…',
 		error: 'The treasury won’t open: your browser couldn’t start the game. Reload the page or try another browser.',
 		rotate: 'Turn your phone sideways: the treasury doesn’t fit in portrait mode.',
