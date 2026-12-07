@@ -226,5 +226,5 @@ export async function createScene({ element, art, resolution, reduced, small, sp
 		app.destroy(true, { children: true, texture: false });
 	}
 
-	return { app, intro, open, close, deny, hover, leave, pick, setEnabled, setResolution, destroy };
+	return { intro, open, close, deny, hover, leave, pick, setEnabled, setResolution, destroy };
 }

@@ -283,5 +283,5 @@ export function createChest(index, art, textures, glowTexture) {
 		return tl;
 	}
 
-	return { index, cell, center, state, update, appear, setHover, setLean, setDim, deny, openWin, openEmpty, close, seamPoint };
+	return { index, cell, center, update, appear, setHover, setLean, setDim, deny, openWin, openEmpty, close, seamPoint };
 }
