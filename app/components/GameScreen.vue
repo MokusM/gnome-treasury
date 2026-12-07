@@ -41,7 +41,6 @@
 import { useDevicePixelRatio, usePreferredReducedMotion } from '@vueuse/core';
 import { PHRASES } from '~/constants/phrases';
 import { TEXTS } from '~/constants/texts';
-import { createScene } from '~/scene/createScene';
 
 const art = useArt();
 const game = useGameState();
@@ -185,6 +184,7 @@ function pauseGame(paused) {
 
 onMounted(async () => {
 	try {
+		const { createScene } = await import('~/scene/createScene');
 		scene = await createScene({
 			element: canvasHost.value,
 			art,
