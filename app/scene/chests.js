@@ -84,6 +84,7 @@ export function createChest(index, art, textures, glowTexture) {
 
 	const state = { shake: 0, rattle: 0, hover: 0, lean: 0, dim: 0, lift: 0, pop: 1, appear: 0, lidY: 0 };
 	let time = Math.random() * 10;
+	let leanTarget = 0;
 
 	function seamPoint() {
 		return { x: center.x, y: center.y + floor + lidY * body.scale.y };
@@ -91,6 +92,7 @@ export function createChest(index, art, textures, glowTexture) {
 
 	function update(seconds, brightness) {
 		time += seconds;
+		state.lean += (leanTarget - state.lean) * (1 - Math.exp(-seconds * 7));
 		const shake = state.shake;
 		const wobble = Math.sin(time * 2.4) * state.hover * 0.012;
 		body.x = (Math.random() - 0.5) * 9 * shake;
@@ -146,15 +148,15 @@ export function createChest(index, art, textures, glowTexture) {
 	}
 
 	function setHover(on) {
-		gsap.to(state, { hover: on ? 1 : 0, duration: on ? 0.25 : 0.4, ease: 'power2.out' });
+		gsap.to(state, { hover: on ? 1 : 0, duration: on ? 0.25 : 0.4, ease: 'power2.out', overwrite: 'auto' });
 	}
 
 	function setLean(value) {
-		gsap.to(state, { lean: value, duration: 0.5, ease: 'power2.out', overwrite: 'auto' });
+		leanTarget = value;
 	}
 
 	function setDim(on) {
-		gsap.to(state, { dim: on ? 1 : 0, duration: 0.6, ease: 'power2.inOut' });
+		gsap.to(state, { dim: on ? 1 : 0, duration: 0.6, ease: 'power2.inOut', overwrite: 'auto' });
 	}
 
 	function deny() {
